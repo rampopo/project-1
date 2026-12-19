@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b23">
+    <title>VELORA — Personal Finance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#home" aria-label="Velora home">
+            <span class="brand-compass" aria-hidden="true">✳</span>
+            <span class="brand-name">VELORA</span>
+            <span class="brand-separator"></span>
+            <span class="brand-descriptor">Personal Finance</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="active" href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#approach">Our approach</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="header-actions">
+            <a class="sign-in" href="#get-started">Sign in</a>
+            <a class="header-cta" href="#get-started">Get started <span>↗</span></a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-art" role="img" aria-label="Vintage engraved lighthouse overlooking a dramatic sea"></div>
+            <div class="hero-vignette"></div>
+            <div class="hero-content">
+                <p class="eyebrow"><span class="eyebrow-rule"></span> PLAN <i>·</i> TRACK <i>·</i> DECIDE</p>
+                <h1>Make <em>better</em><br>money decisions.</h1>
+                <p class="hero-description">
+                    A personal finance workspace that brings your income,
+                    expenses, commitments and goals together — so you can
+                    decide when to buy, when to wait and how to plan ahead.
+                </p>
+              <div class="hero-actions">
+    <a class="button button-primary" href="/purchase">
+        Check a purchase <span>↗</span>
+    </a>
+                    <a class="button button-secondary" href="#features">Explore features</a>
+                </div>
+                <p class="hero-footnote"><span>✳</span> A clearer view before your next big decision.</p>
+            </div>
+            <div class="hero-index" aria-hidden="true">FIELD NOTES &nbsp; / &nbsp; 001</div>
+            <div class="hero-bottom-line" aria-hidden="true"></div>
+        </section>
+
+        <section class="feature-band" id="features" aria-label="What Velora helps you do">
+            <article class="feature-item">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><path d="M8 17h22c4 0 4 7 0 7H11c-4 0-4 7 0 7h26M13 10h22c4 0 4 7 0 7H13c-4 0-4-7 0-7Zm0 21h22c4 0 4 7 0 7H13"/><path d="M36 10v28"/></svg>
+                </div>
+                <p class="feature-kicker">01 / ORGANISE</p>
+                <h2>Track your finances</h2>
+                <p>Keep income, everyday spending and commitments in one considered view.</p>
+            </article>
+            <article class="feature-item">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><path d="M24 7v32M9 13h30M13 13 5 29h16L13 13Zm22 0-8 16h16l-8-16ZM18 40h12"/></svg>
+                </div>
+                <p class="feature-kicker">02 / CONSIDER</p>
+                <h2>Check affordability</h2>
+                <p>See how a purchase fits around your current financial picture.</p>
+            </article>
+            <article class="feature-item">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><rect x="7" y="11" width="34" height="30" rx="2"/><path d="M15 6v10M33 6v10M7 20h34M15 27h4m9 0h4m-17 7h4m9 0h4"/></svg>
+                </div>
+                <p class="feature-kicker">03 / PREPARE</p>
+                <h2>Plan ahead</h2>
+                <p>Make room for EMIs, subscriptions, bills and upcoming payments.</p>
+            </article>
+            <article class="feature-item">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><path d="M7 39V27h8v12M20 39V19h8v20M33 39V9h8v30M6 17l11-7 9 4L40 3"/><path d="M33 3h7v7"/></svg>
+                </div>
+                <p class="feature-kicker">04 / UNDERSTAND</p>
+                <h2>Get useful insights</h2>
+                <p>Understand patterns in your spending and make more informed choices.</p>
+            </article>
+        </section>
+
+        <section class="approach" id="approach">
+            <div class="approach-ornament" aria-hidden="true">✳</div>
+            <p class="section-kicker">A MORE THOUGHTFUL WAY TO MANAGE MONEY</p>
+            <h2>Good decisions begin with<br><em>the full picture.</em></h2>
+            <p class="approach-copy">Velora connects the details of everyday finances to the decisions that matter. Not another account to check — a place to understand your money before you commit it.</p>
+            <a class="underlined-link" href="#get-started">Get to know Velora <span>→</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="about">
+        <a class="footer-brand" href="#home"><span>✳</span> VELORA <i>— Personal Finance</i></a>
+        <p>Navigate your finances with clarity.</p>
+        <span class="footer-edition">EST. 2026</span>
+    </footer>
+</body>
+</html>

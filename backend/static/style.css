@@ -1,0 +1,257 @@
+:root {
+    --forest: #102b23;
+    --forest-2: #17392e;
+    --cream: #f1e8d2;
+    --cream-deep: #e7d9b9;
+    --ink: #18231d;
+    --gold: #c7a66b;
+    --gold-light: #e4c98f;
+    --muted-cream: #d9d2bd;
+    --line: rgba(31, 42, 32, .23);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--cream);
+    font-family: "DM Sans", sans-serif;
+}
+a { color: inherit; }
+
+/* Header */
+.site-header {
+    position: absolute;
+    z-index: 5;
+    top: 18px;
+    left: 3.2%;
+    right: 3.2%;
+    min-height: 68px;
+    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    background: rgba(244, 235, 214, .97);
+    border: 1px solid rgba(255, 248, 224, .8);
+    border-radius: 7px;
+    box-shadow: 0 5px 24px rgba(0, 0, 0, .12);
+}
+.brand, .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.brand { gap: 11px; }
+.brand-compass { color: #8d713f; font-size: 29px; line-height: 1; }
+.brand-name { font: 600 29px/1 "Playfair Display", serif; letter-spacing: -.8px; }
+.brand-separator { height: 28px; width: 1px; background: #b8aa8c; margin: 0 3px 0 7px; }
+.brand-descriptor { font: italic 15px "Playfair Display", serif; color: #4c4a3e; }
+.main-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 43px); }
+.main-nav a, .sign-in {
+    position: relative;
+    text-decoration: none;
+    font: 500 13px "DM Sans", sans-serif;
+    color: #30382f;
+}
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 100%; bottom: -7px;
+    height: 1px; background: #7e673e;
+    transition: right .2s ease;
+}
+.main-nav a:hover::after, .main-nav a.active::after { right: 0; }
+.header-actions { display: flex; align-items: center; gap: 23px; }
+.header-cta {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 12px 18px;
+    color: var(--cream); background: var(--forest);
+    border: 1px solid #284b3c; border-radius: 4px;
+    text-decoration: none; font: 500 13px "DM Sans", sans-serif;
+    transition: background .2s, transform .2s;
+}
+.header-cta:hover { background: #244b3b; transform: translateY(-1px); }
+
+/* Hero artwork */
+.hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 690px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: var(--forest);
+    color: var(--cream);
+}
+.hero-art {
+    position: absolute; inset: 0; z-index: -2;
+    background-image: url("images/velora-lighthouse.png");
+    background-size: cover;
+    background-position: center 47%;
+}
+.hero-vignette {
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgba(9, 35, 27, .32) 0%, rgba(9, 35, 27, .12) 42%, transparent 72%);
+    pointer-events: none;
+}
+.hero-content {
+    width: min(610px, 52%);
+    margin: 70px 0 0 8.2%;
+    padding: 50px 0 65px;
+}
+.eyebrow, .section-kicker, .feature-kicker {
+    font-size: 10px; font-weight: 600; letter-spacing: 2.7px;
+}
+.eyebrow { display: flex; align-items: center; gap: 12px; color: var(--gold-light); margin: 0 0 24px; }
+.eyebrow i { font-style: normal; color: #e6d8b7; }
+.eyebrow-rule { display: inline-block; width: 24px; height: 1px; background: var(--gold); }
+.hero h1 {
+    margin: 0;
+    font: 500 clamp(53px, 6.3vw, 86px)/.99 "Playfair Display", Georgia, serif;
+    letter-spacing: -2.7px;
+    color: #f2e8d1;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .12);
+}
+.hero h1 em { color: #d4b16e; font-weight: 500; }
+.hero-description {
+    max-width: 455px;
+    margin: 27px 0 0;
+    color: #e0dccb;
+    font: 400 16px/1.75 "Playfair Display", Georgia, serif;
+    text-shadow: 0 1px 9px rgba(0,0,0,.25);
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 31px; }
+.button {
+    min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 17px;
+    padding: 0 21px; border-radius: 3px; text-decoration: none;
+    font: 600 12px "DM Sans", sans-serif; letter-spacing: .2px;
+    transition: transform .2s, background .2s, border-color .2s;
+}
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: #e6c88f; color: #17291f; border: 1px solid #e6c88f; }
+.button-primary:hover { background: #f0d9a9; }
+.button-secondary { color: #f1e8d2; border: 1px solid rgba(235, 216, 174, .8); background: rgba(11, 39, 30, .25); }
+.button-secondary:hover { background: rgba(235, 216, 174, .1); }
+.hero-footnote { margin: 35px 0 0; color: #c8c8b5; font: italic 13px "Playfair Display", serif; }
+.hero-footnote span { color: var(--gold-light); margin-right: 8px; }
+.hero-index { position: absolute; right: 4%; bottom: 25px; color: rgba(240, 228, 201, .72); font: 9px monospace; letter-spacing: 2px; }
+.hero-bottom-line { position: absolute; left: 3.2%; right: 3.2%; bottom: 12px; height: 1px; background: rgba(231, 211, 169, .45); }
+
+/* Feature band */
+.feature-band {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 48px 7.5% 45px;
+    background-color: var(--cream);
+    background-image: radial-gradient(rgba(108, 86, 48, .09) .65px, transparent .65px);
+    background-size: 7px 7px;
+    border-bottom: 1px solid #c8b995;
+}
+.feature-item { padding: 0 27px; border-right: 1px solid #c7b99a; }
+.feature-item:first-child { padding-left: 0; }
+.feature-item:last-child { border-right: 0; padding-right: 0; }
+.feature-icon { width: 42px; height: 42px; margin-bottom: 13px; color: var(--forest); }
+.feature-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.feature-kicker { margin: 0 0 8px; color: #8b754b; font-size: 9px; letter-spacing: 1.6px; }
+.feature-item h2 { margin: 0 0 8px; font: 600 20px/1.2 "Playfair Display", Georgia, serif; color: #1b2c22; }
+.feature-item > p:last-child { max-width: 245px; margin: 0; color: #5d5d50; font: 13px/1.65 "DM Sans", sans-serif; }
+
+/* Intro */
+.approach {
+    position: relative; overflow: hidden; text-align: center;
+    padding: 88px 24px 92px;
+    background: #e9dfc8;
+    background-image: radial-gradient(rgba(108, 86, 48, .08) .65px, transparent .65px);
+    background-size: 8px 8px;
+}
+.approach-ornament { margin-bottom: 15px; color: #a88b56; font-size: 24px; }
+.section-kicker { margin: 0 0 18px; color: #8c754b; font-size: 9px; }
+.approach h2 { margin: 0; color: #1d2a21; font: 500 clamp(34px, 4.2vw, 53px)/1.15 "Playfair Display", Georgia, serif; letter-spacing: -1px; }
+.approach h2 em { color: #6b7957; }
+.approach-copy { max-width: 590px; margin: 19px auto 22px; color: #656354; font: 14px/1.8 "DM Sans", sans-serif; }
+.underlined-link { display: inline-flex; gap: 14px; align-items: center; padding-bottom: 5px; color: #263d2e; border-bottom: 1px solid #8e784e; text-decoration: none; font-size: 12px; font-weight: 600; }
+
+/* Footer */
+.site-footer { min-height: 76px; padding: 20px 7%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #0d281f; color: var(--cream); }
+.footer-brand { gap: 9px; color: var(--cream); font: 600 20px "Playfair Display", serif; }
+.footer-brand span { color: var(--gold); font-size: 22px; }
+.footer-brand i { margin-left: 3px; color: #c6c1ac; font: italic 12px "Playfair Display", serif; }
+.site-footer p, .footer-edition { margin: 0; color: #c7c6b5; font-size: 11px; }
+.footer-edition { font: 10px monospace; letter-spacing: 1.5px; }
+
+@media (max-width: 1050px) {
+    .site-header { left: 2%; right: 2%; padding: 0 18px; gap: 16px; }
+    .main-nav { gap: 17px; }
+    .brand-descriptor { display: none; }
+    .brand-separator { display: none; }
+    .hero { min-height: 650px; }
+    .hero-content { width: 56%; margin-left: 6%; }
+    .hero-art { background-position: 58% center; }
+    .feature-band { padding-left: 5%; padding-right: 5%; }
+    .feature-item { padding: 0 18px; }
+}
+@media (max-width: 720px) {
+    .site-header { top: 10px; min-height: 60px; padding: 0 14px; }
+    .brand-name { font-size: 25px; }
+    .brand-compass { font-size: 24px; }
+    .main-nav, .sign-in { display: none; }
+    .header-actions { margin-left: auto; }
+    .header-cta { padding: 10px 12px; font-size: 11px; }
+    .hero { min-height: 760px; align-items: flex-start; }
+    .hero-art { background-size: auto 100%; background-position: 63% center; }
+    .hero-vignette { background: linear-gradient(90deg, rgba(8, 31, 24, .72), rgba(8, 31, 24, .3) 72%, rgba(8, 31, 24, .1)); }
+    .hero-content { width: 88%; margin: 125px 6% 0; padding: 20px 0 70px; }
+    .hero h1 { font-size: clamp(48px, 12vw, 68px); }
+    .hero-description { max-width: 410px; font-size: 14px; }
+    .hero-index { display: none; }
+    .feature-band { grid-template-columns: repeat(2, 1fr); row-gap: 32px; padding: 36px 7%; }
+    .feature-item { min-height: 175px; padding: 0 15px; }
+    .feature-item:nth-child(2) { border-right: 0; }
+    .feature-item:nth-child(3) { padding-left: 0; }
+    .feature-item h2 { font-size: 18px; }
+    .site-footer { flex-wrap: wrap; justify-content: center; text-align: center; }
+    .site-footer p { width: 100%; order: 3; }
+}
+@media (max-width: 430px) {
+    .hero { min-height: 720px; }
+    .hero-content { width: 90%; margin-left: 5%; }
+    .hero h1 { letter-spacing: -1.8px; }
+    .hero-actions { align-items: flex-start; flex-direction: column; }
+    .button { min-width: 190px; }
+    .feature-band { grid-template-columns: 1fr; }
+    .feature-item, .feature-item:nth-child(3) { min-height: auto; padding: 0 0 23px; border-right: 0; border-bottom: 1px solid #c7b99a; }
+    .feature-item:last-child { border-bottom: 0; }
+    .approach { padding: 68px 22px; }
+    .footer-brand { font-size: 18px; }
+}
+
+/* Velora wordmark refinement */
+.brand-name {
+    font-size: 26px;
+    letter-spacing: 1.2px;
+}
+.footer-brand {
+    letter-spacing: .6px;
+}
+/* Make the hero tagline more visible */
+.hero-footnote {
+    margin-top: 27px;
+    color: #f3e8ce;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.6;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    position: relative;
+    z-index: 5;
+}
+
+.hero-footnote span {
+    color: #dfbd78;
+    margin-right: 10px;
+    font-size: 18px;
+}

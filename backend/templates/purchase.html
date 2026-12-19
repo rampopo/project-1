@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check a Purchase | VELORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f5f2e9;
+            color: #203b32;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        nav {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ded9ca;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            letter-spacing: 4px;
+            color: #203b32;
+            text-decoration: none;
+        }
+
+        .back {
+            color: #52675b;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 65px auto;
+            padding: 0 25px;
+        }
+
+        .eyebrow {
+            color: #a17e43;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 6vw, 52px);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .intro {
+            color: #69776d;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .form-card {
+            background: #fffdf7;
+            border: 1px solid #e5dfd0;
+            padding: 38px;
+        }
+
+        .field {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #dcd8cb;
+            background: #fffdf7;
+            color: #203b32;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #a17e43;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 17px;
+            background: #203b32;
+            color: #f5f2e9;
+            border: none;
+            font-family: inherit;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: #304e41;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #899087;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-card {
+                padding: 24px;
+            }
+
+            main {
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="/" class="logo">VELORA</a>
+        <a href="/" class="back">← Back to home</a>
+    </nav>
+
+    <main>
+        <p class="eyebrow">PLAN · TRACK · DECIDE</p>
+
+        <h1>Before you buy,<br>take a moment.</h1>
+
+        <p class="intro">
+            Every purchase has an impact on your finances.
+            Let's understand this one before you make a decision.
+        </p>
+
+        <div class="form-card">
+            <form>
+                <div class="field">
+                    <label for="item">What are you planning to buy?</label>
+                    <input
+                        type="text"
+                        id="item"
+                        name="item"
+                        placeholder="e.g. A new laptop"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="amount">How much does it cost?</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        placeholder="Enter amount"
+                        min="1"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="date">When are you planning to buy it?</label>
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="payment">How do you plan to pay?</label>
+                    <select id="payment" name="payment" required>
+                        <option value="">Select a payment method</option>
+                        <option value="full">Pay the full amount</option>
+                        <option value="emi">Monthly instalments / EMI</option>
+                        <option value="credit">Credit card</option>
+                        <option value="unsure">Not sure yet</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    CONTINUE
+                </button>
+            </form>
+
+            <p class="note">
+                Your financial decisions deserve more than a guess.
+            </p>
+        </div>
+    </main>
+
+</body>
+</html>
